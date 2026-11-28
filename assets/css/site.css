@@ -227,7 +227,6 @@ p { margin: 0; }
   .hero-keybo img, .hero-keybo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 }
 
-
 /* ---------- Sections ---------- */
 
 .section { padding: 104px 0; }
@@ -522,18 +521,6 @@ p { margin: 0; }
 .dl-item span { display: flex; flex-direction: column; line-height: 1.25; }
 .dl-item b { font-size: 15px; font-weight: 650; }
 .dl-item small { font-size: 12.5px; color: var(--muted); }
-
-/* "Not out yet" note under a store button. */
-.soon-pop {
-  position: fixed; z-index: 80; padding: 18px 18px 16px; border-radius: 18px; color: var(--text);
-  background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 20px 60px rgba(20, 23, 8, .2);
-}
-.soon-pop[hidden] { display: none; }
-.soon-pop b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16.5px; margin-right: 24px; }
-.soon-pop p { margin: 6px 0 14px; font-size: 14.5px; color: var(--muted); }
-.soon-pop .btn { min-height: 42px; font-size: 14px; width: 100%; }
-.soon-pop .soon-alt { display: block; margin-top: 10px; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--accent); }
-.soon-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; background: var(--card-2); font-size: 18px; line-height: 1; }
 
 /* Privacy: one message's journey. A person types it on their phone (a
    popup shows what they typed); it seals into code and travels to KEYBO
