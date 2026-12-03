@@ -797,3 +797,5 @@ p { margin: 0; }
 .reels-foot .btn { gap: 10px; }
 @media (hover: none) { .reels-nav { display: none; } }
 @media (max-width: 700px) { .reels-row { --rw: min(300px, 80vw); } .reels-track { gap: 14px; } .reel-ph b { font-size: 19px; } }
+
+.ticks .muted-note { color: var(--muted); font-size: .92em; }
