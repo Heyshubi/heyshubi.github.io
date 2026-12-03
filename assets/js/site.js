@@ -652,5 +652,67 @@
     }
   }
 
+  // Reels: every reel from instagram.com/heykeybo, newest first, each in
+  // Instagram's own player. The list (assets/data/reels.json) loads when
+  // the section is near the screen; a reel's player loads only when its
+  // card scrolls near view in the row. Until then, and if Instagram never
+  // answers, the card shows the reel's first line and opens it on
+  // Instagram. The player tells us its height in a MEASURE message.
+  const reelsTrack = $("#reels-track");
+  if (reelsTrack) {
+    const reelsSec = $("#reels"), prev = $(".reels-nav.prev", reelsSec), next = $(".reels-nav.next", reelsSec);
+    const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    addEventListener("message", e => {
+      if (e.origin !== "https://www.instagram.com") return;
+      let d;
+      try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+      if (!d || d.type !== "MEASURE" || !d.details || !d.details.height) return;
+      const f = $$("iframe", reelsTrack).find(f => f.contentWindow === e.source);
+      if (!f) return;
+      // On phones Instagram's own measure comes up short by its last row.
+      f.style.height = d.details.height + 28 + "px";
+      f.parentNode.classList.add("on");
+    });
+    const loadReel = li => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.instagram.com/reel/${li.dataset.code}/embed/`;
+      f.title = "Instagram reel: " + li.dataset.title;
+      f.setAttribute("scrolling", "no");
+      f.setAttribute("allowfullscreen", "");
+      li.appendChild(f);
+    };
+    const navState = () => {
+      const max = reelsTrack.scrollWidth - reelsTrack.clientWidth - 4;
+      prev.hidden = reelsTrack.scrollLeft < 4;
+      next.hidden = reelsTrack.scrollLeft > max;
+    };
+    const step = dir => reelsTrack.scrollBy({ left: dir * reelsTrack.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    reelsTrack.addEventListener("scroll", navState, { passive: true });
+    addEventListener("resize", navState);
+    // The side rail steps aside while the row is on screen: reels pass under it.
+    new IntersectionObserver(([e]) => rail.classList.toggle("off", e.isIntersecting), { rootMargin: "-15% 0px -15% 0px" })
+      .observe($(".reels-row", reelsSec));
+    const showReels = list => {
+      reelsTrack.innerHTML = list.map(r =>
+        `<li class="reel" data-code="${esc(r.code)}" data-title="${esc(r.title)}"><a class="reel-ph" href="https://www.instagram.com/reel/${esc(r.code)}/" target="_blank" rel="noopener">` +
+        `<span class="reel-play" aria-hidden="true"></span><b>${esc(r.title)}</b><small>@heykeybo · ${mmss(r.dur)}</small></a></li>`).join("");
+      const inView = new IntersectionObserver(es => es.forEach(en => {
+        if (!en.isIntersecting) return;
+        inView.unobserve(en.target);
+        loadReel(en.target);
+      }), { root: reelsTrack, rootMargin: "0px 400px" });
+      $$(".reel", reelsTrack).forEach(li => inView.observe(li));
+      navState();
+    };
+    const near = new IntersectionObserver(es => {
+      if (!es.some(en => en.isIntersecting)) return;
+      near.disconnect();
+      fetch("assets/data/reels.json").then(r => r.json()).then(d => showReels(d.reels)).catch(() => {});
+    }, { rootMargin: "900px 0px" });
+    near.observe(reelsSec);
+  }
+
   $("#year").textContent = new Date().getFullYear();
 })();

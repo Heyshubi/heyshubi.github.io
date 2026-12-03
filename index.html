@@ -39,7 +39,7 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261128134838">
+<link rel="stylesheet" href="assets/css/site.css?v=20261203134900">
 
 <script type="application/ld+json">
 {
@@ -404,6 +404,26 @@
   </div>
 </section>
 
+<!-- Reels: every reel from instagram.com/heykeybo (assets/data/reels.json),
+     newest first, each in Instagram's own player. Nothing loads from
+     Instagram until the row is near the screen, and then only the reels
+     in view. -->
+<section class="section reels" id="reels" data-rail="Reels" aria-labelledby="reels-title">
+  <div class="wrap head reveal">
+    <span class="kicker">On Instagram</span>
+    <h2 id="reels-title">Watch KEYBO <span class="hl">in action</span>.</h2>
+    <p>Real messages, made better with KEYBO: replies, tones and translations in a tap. Follow <a href="https://www.instagram.com/heykeybo/" target="_blank" rel="noopener">@heykeybo</a> for new reels.</p>
+  </div>
+  <div class="reels-row">
+    <button class="reels-nav prev" type="button" aria-label="Earlier reels" hidden><svg class="icon"><use href="#i-chev"/></svg></button>
+    <ul class="reels-track" id="reels-track" aria-label="KEYBO reels on Instagram"></ul>
+    <button class="reels-nav next" type="button" aria-label="More reels" hidden><svg class="icon"><use href="#i-chev"/></svg></button>
+  </div>
+  <div class="reels-foot wrap">
+    <a class="btn btn-ink" href="https://www.instagram.com/heykeybo/" target="_blank" rel="noopener"><svg class="icon" style="fill:currentColor;stroke:none"><use href="#app-instagram"/></svg>Follow @heykeybo</a>
+  </div>
+</section>
+
 <!-- Pricing -->
 <section class="section" id="pricing" data-rail="Pricing">
   <div class="wrap">
@@ -560,6 +580,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261128134838" defer></script>
+<script src="assets/js/site.js?v=20261203134900" defer></script>
 </body>
 </html>

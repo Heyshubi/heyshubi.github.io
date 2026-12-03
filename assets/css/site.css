@@ -766,3 +766,34 @@ p { margin: 0; }
 :root[data-theme="dark"] .app i { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
 @media (max-width: 700px) { .apps { padding-top: 72px; } .app { width: 86px; margin-right: 8px; } .app i { width: 56px; height: 56px; border-radius: 16px; } .app svg { width: 28px; height: 28px; } .app span { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .apps-row { overflow-x: auto; } .apps-track { animation: none; } }
+
+/* Reels: KEYBO's Instagram reels in a row that runs the full width and
+   lines up with the page on the left. Each card is Instagram's own player;
+   until it loads, an ink card with the reel's first line stands in. */
+.reels { overflow: hidden; }
+.reels .head a { color: var(--accent); font-weight: 600; }
+.reels-row { position: relative; --rw: 320px; --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); }
+.reels-track { display: flex; align-items: flex-start; gap: 18px; margin: 0; padding: 4px var(--edge) 8px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.reels-track::-webkit-scrollbar { display: none; }
+.reel { position: relative; flex: none; width: var(--rw); min-height: calc(var(--rw) * 1.85); border-radius: 18px; overflow: hidden; scroll-snap-align: start; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px rgba(20, 23, 8, .08); }
+.reel.on { min-height: 0; }
+.reel iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.reel.on iframe { position: relative; opacity: 1; pointer-events: auto; }
+.reel-ph { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 26px 24px; color: #fff; text-decoration: none; background: radial-gradient(120% 70% at 50% 0%, #2a3010 0%, var(--ink) 60%); transition: opacity .35s ease; }
+.reel.on .reel-ph { opacity: 0; pointer-events: none; }
+.reel-ph b { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.25; }
+.reel-ph small { font-size: 13px; font-weight: 600; color: var(--lime); }
+.reel-play { position: absolute; top: 42%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--btn); box-shadow: 0 8px 24px rgba(200, 232, 75, .35); }
+.reel-play::after { content: ""; position: absolute; top: 50%; left: 54%; border: 11px solid transparent; border-left: 17px solid var(--ink); border-right: 0; transform: translate(-50%, -50%); }
+.reels-nav { position: absolute; z-index: 2; top: calc(50% - 24px); width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; color: var(--text); background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 8px 24px rgba(20, 23, 8, .14); transition: transform .15s ease; }
+.reels-nav[hidden] { display: none; }
+.reels-nav:hover { transform: scale(1.06); }
+.reels-nav.prev { left: max(12px, calc(var(--edge) - 24px)); }
+.reels-nav.next { right: 12px; }
+.reels-nav.prev .icon { transform: rotate(90deg); }
+.reels-nav.next .icon { transform: rotate(-90deg); }
+.reels-foot { margin-top: 36px; text-align: center; }
+.rail.off { opacity: 0; pointer-events: none; }
+.reels-foot .btn { gap: 10px; }
+@media (hover: none) { .reels-nav { display: none; } }
+@media (max-width: 700px) { .reels-row { --rw: min(300px, 80vw); } .reels-track { gap: 14px; } .reel-ph b { font-size: 19px; } }
