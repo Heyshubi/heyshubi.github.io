@@ -1,9 +1,23 @@
 {
   "_note": "KEYBO's public app updates, newest first. The website's What's new section is drawn from this file. To add one, put it at the top: date (YYYY-MM-DD, the day it went live in the store), platform (ios, android or both), version, a short title and 1 to 4 user-facing points. Public releases only. Never caps, limits, 'unlimited', server or cost details; say 'Hindi', not 'Hinglish'.",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "updates": [
     {
-      "date": "2026-12-07", "platform": "ios", "version": "1.2.3",
+      "date": "2026-12-11",
+      "platform": "android",
+      "version": "2.44.0",
+      "title": "Better tones",
+      "points": [
+        "Professional and the other tones give cleaner, more natural replies.",
+        "\"Not now\" sits right under the trial on the Premium page.",
+        "If you cancel Premium, KEYBO asks once why, so we can make it better.",
+        "Small fixes."
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ios",
+      "version": "1.2.3",
       "title": "Clearer prices",
       "points": [
         "The Premium page shows exactly what each plan costs: ₹3,599 a year or ₹399 a month.",
@@ -11,7 +25,20 @@
       ]
     },
     {
-      "date": "2026-12-03", "platform": "ios", "version": "1.2.2",
+      "date": "2026-12-06",
+      "platform": "android",
+      "version": "2.43.0",
+      "title": "A clearer Premium page",
+      "points": [
+        "A clear ✕ and \"Not now\" to close the Premium page.",
+        "Yearly is chosen first, with its full yearly price shown up front.",
+        "The 7-day trial is its own option at the foot of the page."
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ios",
+      "version": "1.2.2",
       "title": "Try Premium free for 7 days",
       "points": [
         "A new Premium page: pick monthly or yearly, and see what a year saves.",
@@ -21,7 +48,9 @@
       ]
     },
     {
-      "date": "2026-11-29", "platform": "ios", "version": "1.2.1",
+      "date": "2026-11-29",
+      "platform": "ios",
+      "version": "1.2.1",
       "title": "Voice notes in your language",
       "points": [
         "Share a voice note to KEYBO and get it cleaned up and written in Hindi or English. Pick the language in Settings › AI Tools.",
@@ -31,7 +60,32 @@
       ]
     },
     {
-      "date": "2026-11-02", "platform": "ios", "version": "1.2",
+      "date": "2026-11-29",
+      "platform": "android",
+      "version": "2.41.0",
+      "title": "Try Premium with a 7-day trial",
+      "points": [
+        "The Premium page opens first after you log in.",
+        "Start a 7-day trial through Google Play.",
+        "Simpler plan wording across the app."
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "android",
+      "version": "2.40.0",
+      "title": "KEYBO arrives on Google Play",
+      "points": [
+        "Reply, Ask, Tone with 15 tones, Rewrite and Translate, right on the keyboard in every app.",
+        "Smart voice typing: speak, and KEYBO leaves out the umms, keeps your corrections and fixes the grammar.",
+        "One KEYBO account for Android, iPhone and the browser extension.",
+        "Rate KEYBO on Google Play and follow @heykeybo from the home page."
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "platform": "ios",
+      "version": "1.2",
       "title": "One KEYBO account, everywhere",
       "points": [
         "Log in with Apple, Google or an email code, and your Premium follows you to iPhone, iPad, Android and the browser.",
@@ -40,14 +94,18 @@
       ]
     },
     {
-      "date": "2026-10-27", "platform": "ios", "version": "1.1.1 and 1.1.2",
+      "date": "2026-10-27",
+      "platform": "ios",
+      "version": "1.1.1 and 1.1.2",
       "title": "Polish",
       "points": [
         "Small improvements and fixes, and a fresh new look on the App Store."
       ]
     },
     {
-      "date": "2026-10-24", "platform": "ios", "version": "1.1",
+      "date": "2026-10-24",
+      "platform": "ios",
+      "version": "1.1",
       "title": "KEYBO arrives on the App Store",
       "points": [
         "Ask: type any question and tap Ask for a short answer, or share a screenshot to KEYBO and ask about it.",
