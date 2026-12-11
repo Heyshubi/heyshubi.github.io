@@ -714,5 +714,41 @@
     near.observe(reelsSec);
   }
 
+  // What's new: every public app update, newest first, from
+  // assets/data/updates.json. The latest three show; the rest open on a tap.
+  // If the list can't load, the section steps aside rather than sit empty.
+  const updSec = $("#whats-new"), updList = $("#updates-list"), updMore = $("#updates-more");
+  if (updSec && updList) {
+    const PLAT = {
+      ios: '<svg class="icon" aria-hidden="true"><use href="#logo-apple"/></svg>iPhone and iPad',
+      android: '<svg class="icon" aria-hidden="true"><use href="#logo-play"/></svg>Android'
+    };
+    const SHOW = 3;
+    const day = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    fetch("assets/data/updates.json").then(r => r.json()).then(d => {
+      const list = (d.updates || []).filter(u => u && u.date && u.title).sort((a, b) => b.date.localeCompare(a.date));
+      if (!list.length) { updSec.hidden = true; return; }
+      updList.innerHTML = list.map((u, i) => {
+        const plats = (u.platform === "both" ? ["ios", "android"] : [u.platform])
+          .filter(p => PLAT[p]).map(p => `<span class="u-plat">${PLAT[p]}</span>`).join("");
+        const ver = u.version ? `<span class="u-ver">${/ and |,/.test(u.version) ? "Versions" : "Version"} ${esc(u.version)}</span>` : "";
+        const late = i >= SHOW;
+        return `<li class="update card${late ? " later" : ""}"${late ? " hidden" : ""}>` +
+          `<div class="u-meta"><time datetime="${esc(u.date)}">${day(u.date)}</time>${plats}${ver}</div>` +
+          `<div class="u-body"><h3>${esc(u.title)}${i === 0 ? ' <span class="u-new">Latest</span>' : ""}</h3>` +
+          `<ul class="ticks">${(u.points || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></li>`;
+      }).join("");
+      const rest = list.length - SHOW;
+      if (rest > 0 && updMore) {
+        updMore.textContent = `Show ${rest} earlier update${rest > 1 ? "s" : ""}`;
+        updMore.hidden = false;
+        updMore.addEventListener("click", () => {
+          $$(".update.later", updList).forEach(li => { li.hidden = false; });
+          updMore.hidden = true;
+        }, { once: true });
+      }
+    }).catch(() => { updSec.hidden = true; });
+  }
+
   $("#year").textContent = new Date().getFullYear();
 })();
