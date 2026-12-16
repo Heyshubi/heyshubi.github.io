@@ -66,7 +66,7 @@
   <h1>Keybo — Privacy Policy</h1>
   <p class="meta">
     Application ID: <code>com.aikeyboard.app</code><br>
-    Last updated: 2 November 2026
+    Last updated: 14 December 2026
   </p>
 
   <div class="lead">
@@ -185,7 +185,8 @@
     audio never leaves the phone and we never receive it. If your phone has no
     on-device recogniser and falls back to Google's, that audio is handled by
     Google under Google's policy, not ours. Either way the recording does not
-    come to us and is not stored by this app.
+    come to us and is not stored by this app. (The floating mic, below, is
+    different: it sends what you say to our server.)
   </p>
   <p>
     Android asks you for the microphone the first time you use voice typing,
@@ -196,8 +197,8 @@
   <h2>Transcribing a voice note</h2>
   <p>
     If you switch it on, the keyboard can turn a voice note you have been sent
-    into text. This is the one feature where a recording leaves your phone, so
-    it is worth being exact about it.
+    into text. This and the floating mic are the only features where a
+    recording leaves your phone, so it is worth being exact about them.
   </p>
   <ul>
     <li><strong>You choose the folder.</strong> Android asks you to pick the
@@ -225,6 +226,38 @@
     about a hundred languages, with varying accuracy, and a note in a language
     it does not know may come out wrong. A note longer than five minutes is
     transcribed for its first five minutes.
+  </p>
+
+  <h2>The floating mic</h2>
+  <p>
+    The floating mic is off until you switch it on in Settings › Voice typing.
+    Before it asks for anything, the app tells you what it does. Then Android
+    asks you for the microphone and for permission to show the mic button on
+    top of other apps.
+  </p>
+  <ul>
+    <li><strong>It listens only after you tap it.</strong> A tap on the button
+    starts a recording, which stops when you stop talking or tap again. The
+    button records nothing on its own, and it does not read the screen or
+    anything else in the app under it.</li>
+    <li><strong>The recording is not stored.</strong> It is sent to our server,
+    written down there by the same speech model we run ourselves for voice
+    notes, and deleted as soon as that is done. It is not sent to Anthropic,
+    Google, OpenAI or any other company.</li>
+    <li><strong>The words are then tidied into English</strong>: the umms
+    taken out and slips you corrected out loud left as the correction. That
+    step sends the words, never the recording, to one of the AI providers
+    under “Who processes what”, in the same way as the AI buttons.</li>
+    <li><strong>Where the words go.</strong> While KEYBO is your keyboard they
+    are typed into the box you were typing in. Otherwise they are copied, for
+    you to paste.</li>
+  </ul>
+  <p>
+    Our server keeps the same record it keeps for a voice note: that a
+    transcription happened, how long the audio was and which language it was
+    in. It does not keep the audio or what was said. You can switch the
+    floating mic off at any time, in Settings or by dragging the button onto
+    the cross.
   </p>
 
   <h2>Chat context (Chat Memory)</h2>
@@ -461,7 +494,8 @@
     the answers it writes.
   </p>
   <p>
-    Voice notes are transcribed by a model running on our own server, and are
+    Voice notes and the floating mic's recordings are transcribed by a model
+    running on our own server, and are
     not sent to Anthropic, OpenAI or any other company.
   </p>
   <p>
@@ -528,9 +562,18 @@
     button or transcribe a voice note.</li>
     <li><strong>Vibration</strong> — for the small buzz when a key is
     pressed.</li>
-    <li><strong>Microphone</strong> — only for voice typing, asked the first
-    time you use it, and used only while it says “Listening”. The app cannot
-    and does not record at any other time.</li>
+    <li><strong>Microphone</strong> — only for voice typing and the floating
+    mic, asked the first time you use either, and used only while it says
+    “Listening”. The app cannot and does not record at any other time.</li>
+    <li><strong>Display over other apps</strong> — only if you switch the
+    floating mic on, and used only to show its button.</li>
+    <li><strong>Start after a restart</strong> — so a floating mic you have
+    switched on comes back after your phone restarts or KEYBO updates. Nothing
+    is sent when it does.</li>
+    <li><strong>Notifications</strong> — asked first in the app's own words:
+    a note when a newer version is on Google Play, and a few reminders about
+    Premium. They are made on your phone; nothing is pushed to it from a
+    server.</li>
     <li><strong>A folder you choose</strong> — only if you switch voice note
     transcription on, and only the folder you pick.</li>
     <li><strong>Accessibility</strong> — only if you switch Chat context on,
