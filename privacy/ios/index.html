@@ -79,7 +79,10 @@
     used to write the answer and is not kept. From version 1.2 you log in
     with a KEYBO account (Apple, Google or an email code), which holds your
     email address, your plan and up to two devices &mdash; never what you
-    type. There are no analytics, no ads and no tracking.</p>
+    type. The app shows no ads. From version 1.2.9 it tells Meta about four
+    moments &mdash; the app opened, the first login, a trial started, a plan
+    bought &mdash; so we can see whether our own ads work. What you type is
+    never part of that.</p>
   </div>
 
   <h2>Who this is from</h2>
@@ -280,9 +283,11 @@
     Our server is hosted on Railway. Login codes are emailed from KEYBO's
     own Gmail mailbox; Sign in with Apple and Google sign-in are run by Apple and
     Google. Neither our server nor the app keeps
-    your text after answering. Nothing is sold, rented or shared
-    with anyone else, and nothing is used for advertising or to build a
-    profile of you.
+    your text after answering. Your text is never sold, rented or
+    shared with anyone else, and never used for advertising or to build a
+    profile of you. From version 1.2.9 the app
+    also sends Meta four events, none of them with your text, as described
+    under <a href="#ads">Measuring our own ads</a>.
   </p>
 
   <h2>What the keyboard learns as you type</h2>
@@ -341,10 +346,39 @@
     <a href="mailto:hellokeybo@gmail.com">hellokeybo@gmail.com</a>.
   </p>
 
-  <h2>Analytics, advertising and tracking</h2>
+  <h2 id="ads">Measuring our own ads</h2>
   <p>
-    There are none. The app contains no analytics, no advertising, no crash
-    reporter from another company and no trackers of any kind.
+    KEYBO shows no ads. We do advertise KEYBO on Facebook and Instagram, and
+    from version 1.2.9 the KEYBO app contains Meta's software, so that we can
+    see whether those ads work. Earlier versions
+    do not contain it and send Meta nothing. Version 1.2.9 and later send
+    Meta four events and no others:
+  </p>
+  <ul>
+    <li>the KEYBO app was opened;</li>
+    <li>somebody logged in for the first time on this install;</li>
+    <li>a free trial started, with the plan's price and currency;</li>
+    <li>a paid plan was bought, with its price and currency.</li>
+  </ul>
+  <p>
+    With each event Meta's software sends a random number it makes for this
+    install, the app's version, and general details of the device such as its
+    model, iOS version, language, time zone and screen size. As with any
+    connection, Meta also sees the IP address it comes from. Meta handles
+    this under its own <a href="https://www.facebook.com/privacy/policy/">privacy policy</a>.
+  </p>
+  <p>
+    <strong>Never sent to Meta:</strong> anything you type, copy or share,
+    any question or answer, your name, your email address, your KEYBO account
+    or the installation number. Meta's software is in the KEYBO app only. It
+    is not in the keyboard, or in the part that opens from the share sheet.
+    We have switched off its parts that read screens, text boxes and taps.
+  </p>
+  <p>
+    The app does not read your device's advertising identifier and does not
+    ask to track you, and each event tells Meta that you have not given
+    permission for tracking. There is no other advertising, analytics or
+    crash-reporting software in the app.
   </p>
 
   <h2>Children</h2>
