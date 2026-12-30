@@ -5,6 +5,15 @@
     {
       "date": "2026-12-30",
       "platform": "android",
+      "version": "2.54.0",
+      "title": "A clearer yearly price",
+      "points": [
+        "The Premium page now shows the yearly plan's price per month, with the full yearly price right below it."
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "platform": "android",
       "version": "2.53.0",
       "title": "A tap replaces your message",
       "points": [
